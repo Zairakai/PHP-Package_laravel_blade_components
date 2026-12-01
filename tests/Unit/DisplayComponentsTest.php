@@ -15,14 +15,14 @@ final class DisplayComponentsTest extends TestCase
     {
         $html = $this->render('<x-zk-accordion><x-zk-accordion-item title="One" name="faq" :open="true">A</x-zk-accordion-item><x-zk-accordion-item title="Two" name="faq" :disabled="true" :level="4">B</x-zk-accordion-item></x-zk-accordion>');
 
-        $this->assertStringContainsString('class="accordion"', $html);
-        $this->assertSame(2, substr_count($html, 'name="faq"'));
-        $this->assertSame(1, substr_count($html, ' open'));
-        $this->assertStringContainsString('<h3 class="accordion-header">One</h3>', $html);
-        $this->assertStringContainsString('<h4 class="accordion-header">Two</h4>', $html);
-        $this->assertStringContainsString('data-disabled', $html);
-        $this->assertStringContainsString('aria-disabled="true"', $html);
-        $this->assertStringContainsString('<div class="accordion-panel">A</div>', $html);
+        self::assertStringContainsString('class="accordion"', $html);
+        self::assertSame(2, substr_count($html, 'name="faq"'));
+        self::assertSame(1, substr_count($html, ' open'));
+        self::assertStringContainsString('<h3 class="accordion-header">One</h3>', $html);
+        self::assertStringContainsString('<h4 class="accordion-header">Two</h4>', $html);
+        self::assertStringContainsString('data-disabled', $html);
+        self::assertStringContainsString('aria-disabled="true"', $html);
+        self::assertStringContainsString('<div class="accordion-panel">A</div>', $html);
     }
 
     #[Test]
@@ -32,13 +32,13 @@ final class DisplayComponentsTest extends TestCase
         $initials = $this->render('<x-zk-avatar name="ada lovelace byron" />');
         $slot     = $this->render('<x-zk-avatar alt="Guest">?</x-zk-avatar>');
 
-        $this->assertStringContainsString('<img src="/a.png" alt="" loading="lazy">', $image);
-        $this->assertStringContainsString('role="img"', $image);
-        $this->assertStringContainsString('aria-label="Ada Lovelace"', $image);
-        $this->assertStringContainsString('<span aria-hidden="true">AL</span>', $initials);
-        $this->assertStringContainsString('aria-label="Guest"', $slot);
-        $this->assertStringContainsString('?', $slot);
-        $this->assertStringContainsString('data-shape="circle"', $slot);
+        self::assertStringContainsString('<img src="/a.png" alt="" loading="lazy">', $image);
+        self::assertStringContainsString('role="img"', $image);
+        self::assertStringContainsString('aria-label="Ada Lovelace"', $image);
+        self::assertStringContainsString('<span aria-hidden="true">AL</span>', $initials);
+        self::assertStringContainsString('aria-label="Guest"', $slot);
+        self::assertStringContainsString('?', $slot);
+        self::assertStringContainsString('data-shape="circle"', $slot);
     }
 
     #[Test]
@@ -46,11 +46,11 @@ final class DisplayComponentsTest extends TestCase
     {
         $html = $this->render('<x-zk-badge variant="success" size="small" :dot="true">New</x-zk-badge>');
 
-        $this->assertStringContainsString('class="badge"', $html);
-        $this->assertStringContainsString('data-variant="success"', $html);
-        $this->assertStringContainsString('data-size="small"', $html);
-        $this->assertStringContainsString('data-dot', $html);
-        $this->assertStringContainsString('>New</span>', $html);
+        self::assertStringContainsString('class="badge"', $html);
+        self::assertStringContainsString('data-variant="success"', $html);
+        self::assertStringContainsString('data-size="small"', $html);
+        self::assertStringContainsString('data-dot', $html);
+        self::assertStringContainsString('>New</span>', $html);
     }
 
     #[Test]
@@ -58,10 +58,10 @@ final class DisplayComponentsTest extends TestCase
     {
         $html = $this->render('<x-zk-card title="Title" class="extra"><x-slot:footer>Foot</x-slot>Body</x-zk-card>');
 
-        $this->assertStringContainsString('class="card extra"', $html);
-        $this->assertStringContainsString('<header class="card-header">Title</header>', $html);
-        $this->assertStringContainsString('<div class="card-body">Body</div>', $html);
-        $this->assertStringContainsString('<footer class="card-footer">Foot</footer>', $html);
+        self::assertStringContainsString('class="card extra"', $html);
+        self::assertStringContainsString('<header class="card-header">Title</header>', $html);
+        self::assertStringContainsString('<div class="card-body">Body</div>', $html);
+        self::assertStringContainsString('<footer class="card-footer">Foot</footer>', $html);
     }
 
     #[Test]
@@ -69,9 +69,9 @@ final class DisplayComponentsTest extends TestCase
     {
         $html = $this->render('<x-zk-card as="article">Body</x-zk-card>');
 
-        $this->assertStringStartsWith('<article', $html);
-        $this->assertStringNotContainsString('card-header', $html);
-        $this->assertStringNotContainsString('card-footer', $html);
+        self::assertStringStartsWith('<article', $html);
+        self::assertStringNotContainsString('card-header', $html);
+        self::assertStringNotContainsString('card-footer', $html);
     }
 
     #[Test]
@@ -80,12 +80,12 @@ final class DisplayComponentsTest extends TestCase
         $html  = $this->render('<x-zk-chip variant="info" :selected="true" :removable="true" remove-label="Delete"><x-slot:icon>i</x-slot>Tag</x-zk-chip>');
         $plain = $this->render('<x-zk-chip :disabled="true" :removable="true">Tag</x-zk-chip>');
 
-        $this->assertStringContainsString('data-variant="info"', $html);
-        $this->assertStringContainsString('data-selected', $html);
-        $this->assertStringContainsString('<span class="chip-icon" aria-hidden="true">i</span>', $html);
-        $this->assertStringContainsString('aria-label="Delete"', $html);
-        $this->assertStringContainsString('data-disabled', $plain);
-        $this->assertMatchesRegularExpression('/chip-remove" aria-label="Remove"\s+disabled/', $plain);
+        self::assertStringContainsString('data-variant="info"', $html);
+        self::assertStringContainsString('data-selected', $html);
+        self::assertStringContainsString('<span class="chip-icon" aria-hidden="true">i</span>', $html);
+        self::assertStringContainsString('aria-label="Delete"', $html);
+        self::assertStringContainsString('data-disabled', $plain);
+        self::assertMatchesRegularExpression('/chip-remove" aria-label="Remove"\s+disabled/', $plain);
     }
 
     #[Test]
@@ -95,11 +95,11 @@ final class DisplayComponentsTest extends TestCase
         $label    = $this->render('<x-zk-divider>or</x-zk-divider>');
         $vertical = $this->render('<x-zk-divider orientation="vertical" />');
 
-        $this->assertStringStartsWith('<hr', $rule);
-        $this->assertStringContainsString('role="separator"', $label);
-        $this->assertStringContainsString('<span class="divider-label">or</span>', $label);
-        $this->assertStringContainsString('aria-orientation="vertical"', $vertical);
-        $this->assertStringContainsString('data-orientation="vertical"', $vertical);
+        self::assertStringStartsWith('<hr', $rule);
+        self::assertStringContainsString('role="separator"', $label);
+        self::assertStringContainsString('<span class="divider-label">or</span>', $label);
+        self::assertStringContainsString('aria-orientation="vertical"', $vertical);
+        self::assertStringContainsString('data-orientation="vertical"', $vertical);
     }
 
     #[Test]
@@ -108,12 +108,12 @@ final class DisplayComponentsTest extends TestCase
         $html = $this->render('<x-zk-empty-state title="Nothing yet" description="Add one."><x-slot:icon>o</x-slot><x-slot:actions><a href="/new">New</a></x-slot></x-zk-empty-state>');
         $bare = $this->render('<x-zk-empty-state />');
 
-        $this->assertStringContainsString('<p class="empty-state-title">Nothing yet</p>', $html);
-        $this->assertStringContainsString('<p class="empty-state-description">Add one.</p>', $html);
-        $this->assertStringContainsString('empty-state-icon', $html);
-        $this->assertStringContainsString('empty-state-actions', $html);
-        $this->assertStringNotContainsString('empty-state-title', $bare);
-        $this->assertStringNotContainsString('empty-state-description', $bare);
+        self::assertStringContainsString('<p class="empty-state-title">Nothing yet</p>', $html);
+        self::assertStringContainsString('<p class="empty-state-description">Add one.</p>', $html);
+        self::assertStringContainsString('empty-state-icon', $html);
+        self::assertStringContainsString('empty-state-actions', $html);
+        self::assertStringNotContainsString('empty-state-title', $bare);
+        self::assertStringNotContainsString('empty-state-description', $bare);
     }
 
     #[Test]
@@ -123,13 +123,13 @@ final class DisplayComponentsTest extends TestCase
         $down = $this->render('<x-zk-stat label="Errors" :change="-3" sentiment="positive">42</x-zk-stat>');
         $none = $this->render('<x-zk-stat label="Users" value="9" />');
 
-        $this->assertStringContainsString('<dt class="stat-label">Visits</dt>', $up);
-        $this->assertStringContainsString('<dd class="stat-value">1.2K</dd>', $up);
-        $this->assertStringContainsString('data-direction="up" data-sentiment="positive"', $up);
-        $this->assertStringContainsString('+12%', $up);
-        $this->assertStringContainsString('data-direction="down" data-sentiment="positive"', $down);
-        $this->assertStringContainsString('<dd class="stat-value">42</dd>', $down);
-        $this->assertStringNotContainsString('stat-change', $none);
+        self::assertStringContainsString('<dt class="stat-label">Visits</dt>', $up);
+        self::assertStringContainsString('<dd class="stat-value">1.2K</dd>', $up);
+        self::assertStringContainsString('data-direction="up" data-sentiment="positive"', $up);
+        self::assertStringContainsString('+12%', $up);
+        self::assertStringContainsString('data-direction="down" data-sentiment="positive"', $down);
+        self::assertStringContainsString('<dd class="stat-value">42</dd>', $down);
+        self::assertStringNotContainsString('stat-change', $none);
     }
 
     /**

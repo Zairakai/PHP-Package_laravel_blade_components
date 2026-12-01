@@ -15,7 +15,7 @@ return [
     'password' => [
         'min_characters' => 8,
         'show_toggle'    => true,
-        // Default icons for the toggle button — references the sprite
+        // Default icons for the toggle button - references the sprite
         // shipped in resources/views/icons/sprite.blade.php (injected once
         // per page via @once, see password.blade.php).
         // Override per-component via named slots iconShow / iconHide.
