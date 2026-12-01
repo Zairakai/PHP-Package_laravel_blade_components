@@ -7,6 +7,11 @@ namespace Zairakai\LaravelBladeComponents;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
+/**
+ * Registers the package: the views and the translations (namespace `zairakai`), the tags to publish them (`zairakai-components`,
+ * `zairakai-lang`, `zairakai-assets`, `zairakai-config` and `zairakai-all`), the config, and every Blade component under
+ * its `zk-` alias and its internal alias.
+ */
 class LaravelBladeComponentsServiceProvider extends ServiceProvider
 {
     /**
