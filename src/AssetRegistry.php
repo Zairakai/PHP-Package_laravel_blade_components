@@ -34,6 +34,9 @@ final class AssetRegistry
      */
     private array $styles = [];
 
+    /**
+     * Asks for scripts of the library by name; a name that is not one of `SCRIPTS` throws an InvalidArgumentException.
+     */
     public function script(string ...$names): void
     {
         foreach ($names as $name) {
@@ -51,6 +54,9 @@ final class AssetRegistry
         return $this->read('js', self::SCRIPTS, $this->scripts, $also);
     }
 
+    /**
+     * Asks for styles of the library by name; a name that is not one of `STYLES` throws an InvalidArgumentException.
+     */
     public function style(string ...$names): void
     {
         foreach ($names as $name) {
@@ -59,6 +65,8 @@ final class AssetRegistry
     }
 
     /**
+     * The code of the styles that were asked for, plus the given ones ("all" for every one of them).
+     *
      * @param list<string> $also
      */
     public function styles(array $also = []): string

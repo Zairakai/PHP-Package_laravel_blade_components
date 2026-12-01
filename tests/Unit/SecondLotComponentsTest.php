@@ -24,12 +24,12 @@ final class SecondLotComponentsTest extends TestCase
     {
         $html = $this->render('<x-zk-carousel label="Photos"><x-zk-carousel-slide label="1 of 2">A</x-zk-carousel-slide><x-zk-carousel-slide>B</x-zk-carousel-slide></x-zk-carousel>');
 
-        $this->assertStringContainsString('role="region"', $html);
-        $this->assertStringContainsString('aria-roledescription="carousel"', $html);
-        $this->assertStringContainsString('aria-label="Photos"', $html);
-        $this->assertStringContainsString('tabindex="0"', $html);
-        $this->assertSame(2, substr_count($html, 'aria-roledescription="slide"'));
-        $this->assertSame(1, substr_count($html, 'aria-label="1 of 2"'));
+        self::assertStringContainsString('role="region"', $html);
+        self::assertStringContainsString('aria-roledescription="carousel"', $html);
+        self::assertStringContainsString('aria-label="Photos"', $html);
+        self::assertStringContainsString('tabindex="0"', $html);
+        self::assertSame(2, substr_count($html, 'aria-roledescription="slide"'));
+        self::assertSame(1, substr_count($html, 'aria-label="1 of 2"'));
     }
 
     #[Test]
@@ -40,14 +40,14 @@ final class SecondLotComponentsTest extends TestCase
         $custom = $this->render('<x-zk-copy-button text="x">Duplicate</x-zk-copy-button>');
         $script = $this->render('<x-zk-scripts nonce="abc123" />');
 
-        $this->assertStringContainsString('data-zk-copy="npm i x"', $text);
-        $this->assertStringContainsString('>Copy</button>', $text);
-        $this->assertStringContainsString('data-zk-copy="#cmd"', $target);
-        $this->assertStringContainsString('>Copy command</button>', $target);
-        $this->assertStringContainsString('>Duplicate</button>', $custom);
-        $this->assertStringContainsString('<script nonce="abc123">', $script);
-        $this->assertStringContainsString('data-zk-copy', $script);
-        $this->assertStringNotContainsString('data-zk-dismiss', $script);
+        self::assertStringContainsString('data-zk-copy="npm i x"', $text);
+        self::assertStringContainsString('>Copy</button>', $text);
+        self::assertStringContainsString('data-zk-copy="#cmd"', $target);
+        self::assertStringContainsString('>Copy command</button>', $target);
+        self::assertStringContainsString('>Duplicate</button>', $custom);
+        self::assertStringContainsString('<script nonce="abc123">', $script);
+        self::assertStringContainsString('data-zk-copy', $script);
+        self::assertStringNotContainsString('data-zk-dismiss', $script);
     }
 
     /**

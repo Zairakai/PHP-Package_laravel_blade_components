@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Zairakai\LaravelBladeComponents;
 
+/**
+ * Small static helpers that the views of the components call: the old value of a field, the validity of a MIME type, the
+ * match of a route name and the like. They have no dependency other than Laravel itself.
+ */
 class BladeHelpers
 {
     /**

@@ -15,9 +15,9 @@ final class FeedbackComponentsTest extends TestCase
     {
         $html = $this->render('<x-zk-alert :dismissible="true" close-label="Hide"><x-slot:icon>!</x-slot><x-slot:actions>Undo</x-slot>Done</x-zk-alert>');
 
-        $this->assertStringContainsString('class="alert-close" aria-label="Hide"', $html);
-        $this->assertStringContainsString('<span class="alert-icon">!</span>', $html);
-        $this->assertStringContainsString('<div class="alert-actions">Undo</div>', $html);
+        self::assertStringContainsString('class="alert-close" aria-label="Hide"', $html);
+        self::assertStringContainsString('<span class="alert-icon">!</span>', $html);
+        self::assertStringContainsString('<div class="alert-actions">Undo</div>', $html);
     }
 
     #[Test]
@@ -26,12 +26,12 @@ final class FeedbackComponentsTest extends TestCase
         $info  = $this->render('<x-zk-alert title="Heads up">Saved</x-zk-alert>');
         $error = $this->render('<x-zk-alert variant="error">Failed</x-zk-alert>');
 
-        $this->assertStringContainsString('role="status"', $info);
-        $this->assertStringContainsString('data-variant="info"', $info);
-        $this->assertStringContainsString('<p class="alert-title">Heads up</p>', $info);
-        $this->assertStringContainsString('<div class="alert-content">Saved</div>', $info);
-        $this->assertStringContainsString('role="alert"', $error);
-        $this->assertStringNotContainsString('alert-close', $error);
+        self::assertStringContainsString('role="status"', $info);
+        self::assertStringContainsString('data-variant="info"', $info);
+        self::assertStringContainsString('<p class="alert-title">Heads up</p>', $info);
+        self::assertStringContainsString('<div class="alert-content">Saved</div>', $info);
+        self::assertStringContainsString('role="alert"', $error);
+        self::assertStringNotContainsString('alert-close', $error);
     }
 
     #[Test]
@@ -39,11 +39,11 @@ final class FeedbackComponentsTest extends TestCase
     {
         $html = $this->render('<x-zk-banner variant="warning" :dismissible="true" dismiss-label="Close"><x-slot:icon>!</x-slot><x-slot:actions>Read</x-slot>Maintenance</x-zk-banner>');
 
-        $this->assertStringContainsString('role="alert"', $html);
-        $this->assertStringContainsString('data-variant="warning"', $html);
-        $this->assertStringContainsString('<div class="banner-content">Maintenance</div>', $html);
-        $this->assertStringContainsString('banner-actions', $html);
-        $this->assertStringContainsString('class="banner-dismiss" aria-label="Close"', $html);
+        self::assertStringContainsString('role="alert"', $html);
+        self::assertStringContainsString('data-variant="warning"', $html);
+        self::assertStringContainsString('<div class="banner-content">Maintenance</div>', $html);
+        self::assertStringContainsString('banner-actions', $html);
+        self::assertStringContainsString('class="banner-dismiss" aria-label="Close"', $html);
     }
 
     #[Test]
@@ -52,12 +52,12 @@ final class FeedbackComponentsTest extends TestCase
         $html          = $this->render('<x-zk-progress :circular="true" :value="30" :max="60" />');
         $indeterminate = $this->render('<x-zk-progress :circular="true" />');
 
-        $this->assertStringContainsString('role="progressbar"', $html);
-        $this->assertStringContainsString('aria-valuenow="30"', $html);
-        $this->assertStringContainsString('aria-valuemax="60"', $html);
-        $this->assertStringContainsString('stroke-dasharray="50 100"', $html);
-        $this->assertStringNotContainsString('aria-valuenow', $indeterminate);
-        $this->assertStringContainsString('stroke-dasharray="25 100"', $indeterminate);
+        self::assertStringContainsString('role="progressbar"', $html);
+        self::assertStringContainsString('aria-valuenow="30"', $html);
+        self::assertStringContainsString('aria-valuemax="60"', $html);
+        self::assertStringContainsString('stroke-dasharray="50 100"', $html);
+        self::assertStringNotContainsString('aria-valuenow', $indeterminate);
+        self::assertStringContainsString('stroke-dasharray="25 100"', $indeterminate);
     }
 
     #[Test]
@@ -66,12 +66,12 @@ final class FeedbackComponentsTest extends TestCase
         $html          = $this->render('<x-zk-progress :value="40" label="Upload" />');
         $indeterminate = $this->render('<x-zk-progress />');
 
-        $this->assertStringContainsString('<progress', $html);
-        $this->assertStringContainsString('value="40"', $html);
-        $this->assertStringContainsString('max="100"', $html);
-        $this->assertStringContainsString('aria-label="Upload"', $html);
-        $this->assertStringContainsString('data-indeterminate', $indeterminate);
-        $this->assertStringNotContainsString('value=', $indeterminate);
+        self::assertStringContainsString('<progress', $html);
+        self::assertStringContainsString('value="40"', $html);
+        self::assertStringContainsString('max="100"', $html);
+        self::assertStringContainsString('aria-label="Upload"', $html);
+        self::assertStringContainsString('data-indeterminate', $indeterminate);
+        self::assertStringNotContainsString('value=', $indeterminate);
     }
 
     #[Test]
@@ -80,12 +80,12 @@ final class FeedbackComponentsTest extends TestCase
         $one  = $this->render('<x-zk-skeleton width="10rem" height="1rem" />');
         $many = $this->render('<x-zk-skeleton :count="3" variant="circle" :animated="false" />');
 
-        $this->assertStringContainsString('aria-hidden="true"', $one);
-        $this->assertStringContainsString('style="width: 10rem; height: 1rem;"', $one);
-        $this->assertStringContainsString('data-animated', $one);
-        $this->assertStringContainsString('skeleton-group', $many);
-        $this->assertSame(3, substr_count($many, 'data-variant="circle"'));
-        $this->assertStringNotContainsString('data-animated', $many);
+        self::assertStringContainsString('aria-hidden="true"', $one);
+        self::assertStringContainsString('style="width: 10rem; height: 1rem;"', $one);
+        self::assertStringContainsString('data-animated', $one);
+        self::assertStringContainsString('skeleton-group', $many);
+        self::assertSame(3, substr_count($many, 'data-variant="circle"'));
+        self::assertStringNotContainsString('data-animated', $many);
     }
 
     /**

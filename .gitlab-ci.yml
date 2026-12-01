@@ -1,8 +1,7 @@
-# ================================
 # GITLAB CI/CD PIPELINE
-# ================================
+# ================
 # Pipeline généré par zairakai/laravel-dev-tools.
-# Hérite du template complet — seules les variables propres à ce projet
+# Hérite du template complet - seules les variables propres à ce projet
 # sont définies ici.
 #
 # Pour mettre à jour le template après composer update :
@@ -10,9 +9,9 @@
 #   (La ref: ci-dessous est mise à jour automatiquement)
 
 include:
-  - project: 'zairakai/php-packages/laravel-dev-tools'
-    ref: 4.13.0
-    file: '.gitlab/ci/pipeline-php-package.yml'
+  - project: "zairakai/php-packages/laravel-dev-tools"
+    ref: 5.6.0
+    file: ".gitlab/ci/pipeline-php-package.yml"
 
 variables:
   # Identifiant unique du cache Composer pour ce projet

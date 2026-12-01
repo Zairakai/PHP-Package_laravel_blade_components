@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Zairakai\LaravelBladeComponents\Tests\Unit;
 
 use Illuminate\Routing\Route;
+use Illuminate\Session\Store;
 use Illuminate\Support\Facades\Blade;
 use PHPUnit\Framework\Attributes\Test;
 use Zairakai\LaravelBladeComponents\BladeHelpers;
@@ -20,8 +21,8 @@ final class ServiceProviderTest extends TestCase
     #[Test]
     public function it_is_registered_as_a_service_provider(): void
     {
-        $this->assertTrue(
-            $this->app->providerIsLoaded(LaravelBladeComponentsServiceProvider::class),
+        self::assertTrue(
+            app()->providerIsLoaded(LaravelBladeComponentsServiceProvider::class),
         );
     }
 
@@ -32,21 +33,21 @@ final class ServiceProviderTest extends TestCase
         $audio  = __('zairakai::layout.medias.audio');
         $select = __('zairakai::layout.select.default');
 
-        $this->assertNotEquals('zairakai::layout.medias.video', $video);
-        $this->assertNotEquals('zairakai::layout.medias.audio', $audio);
-        $this->assertNotEquals('zairakai::layout.select.default', $select);
-        $this->assertNotEmpty($video);
-        $this->assertNotEmpty($audio);
-        $this->assertNotEmpty($select);
+        self::assertNotEquals('zairakai::layout.medias.video', $video);
+        self::assertNotEquals('zairakai::layout.medias.audio', $audio);
+        self::assertNotEquals('zairakai::layout.select.default', $select);
+        self::assertNotEmpty($video);
+        self::assertNotEmpty($audio);
+        self::assertNotEmpty($select);
     }
 
     #[Test]
     public function it_loads_views_under_zairakai_namespace(): void
     {
-        $this->assertTrue(view()->exists('zairakai::form.input'));
-        $this->assertTrue(view()->exists('zairakai::layout.section'));
-        $this->assertTrue(view()->exists('zairakai::content.heading'));
-        $this->assertTrue(view()->exists('zairakai::medias.image'));
+        self::assertTrue(view()->exists('zairakai::form.input'));
+        self::assertTrue(view()->exists('zairakai::layout.section'));
+        self::assertTrue(view()->exists('zairakai::content.heading'));
+        self::assertTrue(view()->exists('zairakai::medias.image'));
     }
 
     #[Test]
@@ -57,14 +58,14 @@ final class ServiceProviderTest extends TestCase
 
         request()->setRouteResolver(static fn (): Route => $route);
 
-        $this->assertTrue(BladeHelpers::routeIs('dashboard.*'));
+        self::assertTrue(BladeHelpers::routeIs('dashboard.*'));
     }
 
     #[Test]
     public function it_merges_package_config(): void
     {
-        $this->assertSame(8, config('blade-components.password.min_characters'));
-        $this->assertSame('keyboard_arrow_down', config('blade-components.select.icon_after'));
+        self::assertSame(8, config('blade-components.password.min_characters'));
+        self::assertSame('keyboard_arrow_down', config('blade-components.select.icon_after'));
     }
 
     // ============================================================
@@ -79,7 +80,7 @@ final class ServiceProviderTest extends TestCase
             'zairakai-all',
         );
 
-        $this->assertNotEmpty($publishes);
+        self::assertNotEmpty($publishes);
     }
 
     #[Test]
@@ -90,11 +91,11 @@ final class ServiceProviderTest extends TestCase
             'zairakai-config',
         );
 
-        $this->assertNotEmpty($publishes);
+        self::assertNotEmpty($publishes);
 
         $sourcePath = realpath(array_key_first($publishes));
-        $this->assertNotFalse($sourcePath);
-        $this->assertFileExists($sourcePath);
+        self::assertNotFalse($sourcePath);
+        self::assertFileExists($sourcePath);
     }
 
     #[Test]
@@ -105,11 +106,11 @@ final class ServiceProviderTest extends TestCase
             'zairakai-lang',
         );
 
-        $this->assertNotEmpty($publishes);
+        self::assertNotEmpty($publishes);
 
         $sourcePath = realpath(array_key_first($publishes));
-        $this->assertNotFalse($sourcePath);
-        $this->assertDirectoryExists($sourcePath);
+        self::assertNotFalse($sourcePath);
+        self::assertDirectoryExists($sourcePath);
     }
 
     #[Test]
@@ -120,15 +121,15 @@ final class ServiceProviderTest extends TestCase
             'zairakai-components',
         );
 
-        $this->assertNotEmpty($publishes);
+        self::assertNotEmpty($publishes);
 
         $sourcePath = realpath(array_key_first($publishes));
-        $this->assertNotFalse($sourcePath);
-        $this->assertDirectoryExists($sourcePath);
+        self::assertNotFalse($sourcePath);
+        self::assertDirectoryExists($sourcePath);
     }
 
     // ============================================================
-    // Component registration — compilation smoke test
+    // Component registration - compilation smoke test
     // ============================================================
 
     #[Test]
@@ -136,7 +137,7 @@ final class ServiceProviderTest extends TestCase
     {
         foreach (['zk-blockquote', 'zk-heading', 'zk-link', 'zk-list', 'zk-msr', 'zk-paragraph'] as $alias) {
             $compiled = Blade::compileString("<x-{$alias} />");
-            $this->assertIsString($compiled, "Component {$alias} did not compile");
+            self::assertIsString($compiled, "Component {$alias} did not compile");
         }
     }
 
@@ -154,7 +155,7 @@ final class ServiceProviderTest extends TestCase
 
         foreach ($aliases as $alias) {
             $compiled = Blade::compileString("<x-{$alias} />");
-            $this->assertIsString($compiled, "Component {$alias} did not compile");
+            self::assertIsString($compiled, "Component {$alias} did not compile");
         }
     }
 
@@ -171,7 +172,7 @@ final class ServiceProviderTest extends TestCase
 
         foreach ($aliases as $alias) {
             $compiled = Blade::compileString("<x-{$alias} />");
-            $this->assertIsString($compiled, "Internal alias {$alias} did not compile");
+            self::assertIsString($compiled, "Internal alias {$alias} did not compile");
         }
     }
 
@@ -187,7 +188,7 @@ final class ServiceProviderTest extends TestCase
 
         foreach ($aliases as $alias) {
             $compiled = Blade::compileString("<x-{$alias} />");
-            $this->assertIsString($compiled, "Component {$alias} did not compile");
+            self::assertIsString($compiled, "Component {$alias} did not compile");
         }
     }
 
@@ -201,14 +202,14 @@ final class ServiceProviderTest extends TestCase
 
         foreach ($aliases as $alias) {
             $compiled = Blade::compileString("<x-{$alias} />");
-            $this->assertIsString($compiled, "Component {$alias} did not compile");
+            self::assertIsString($compiled, "Component {$alias} did not compile");
         }
     }
 
     #[Test]
     public function it_returns_fallback_when_name_is_null(): void
     {
-        $this->assertSame('fallback', BladeHelpers::getOldValue(null, 'fallback'));
+        self::assertSame('fallback', BladeHelpers::getOldValue(null, 'fallback'));
     }
 
     // ============================================================
@@ -218,17 +219,18 @@ final class ServiceProviderTest extends TestCase
     #[Test]
     public function it_returns_old_input_from_session(): void
     {
+        /** @var Store $session */
         $session = resolve('session.store');
         request()->setLaravelSession($session);
         $session->flashInput(['email' => 'old@example.com']);
 
-        $this->assertSame('old@example.com', BladeHelpers::getOldValue('email', 'fallback@example.com'));
+        self::assertSame('old@example.com', BladeHelpers::getOldValue('email', 'fallback@example.com'));
     }
 
     #[Test]
     public function it_validates_mime_types(): void
     {
-        $this->assertTrue(BladeHelpers::isValidMimeType('image/png'));
-        $this->assertFalse(BladeHelpers::isValidMimeType('not-a-mime'));
+        self::assertTrue(BladeHelpers::isValidMimeType('image/png'));
+        self::assertFalse(BladeHelpers::isValidMimeType('not-a-mime'));
     }
 }
