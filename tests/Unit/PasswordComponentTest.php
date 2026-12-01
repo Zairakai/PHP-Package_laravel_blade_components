@@ -16,7 +16,7 @@ final class PasswordComponentTest extends TestCase
     {
         parent::setUp();
 
-        // input.blade.php reads $errors->has($name) — normally auto-shared by
+        // input.blade.php reads $errors->has($name) - normally auto-shared by
         // Laravel's ShareErrorsFromSession middleware on a real HTTP request,
         // which Blade::render() bypasses in tests.
         View::share('errors', new ViewErrorBag);
@@ -27,8 +27,8 @@ final class PasswordComponentTest extends TestCase
     {
         $html = Blade::render('<x-zk-password name="password_confirmation" label="Confirm password" :showToggle="false" />');
 
-        $this->assertStringNotContainsString('data-toggle-visibility', $html);
-        $this->assertStringNotContainsString('icon-visibility', $html);
+        self::assertStringNotContainsString('data-toggle-visibility', $html);
+        self::assertStringNotContainsString('icon-visibility', $html);
     }
 
     #[Test]
@@ -39,8 +39,8 @@ final class PasswordComponentTest extends TestCase
             <x-zk-password name="password_confirmation" label="Confirm password" />
             BLADE);
 
-        $this->assertSame(1, substr_count($html, 'id="icon-visibility"'));
-        $this->assertSame(1, substr_count($html, 'id="icon-visibility-off"'));
+        self::assertSame(1, substr_count($html, 'id="icon-visibility"'));
+        self::assertSame(1, substr_count($html, 'id="icon-visibility-off"'));
     }
 
     #[Test]
@@ -51,15 +51,15 @@ final class PasswordComponentTest extends TestCase
         $inputPos  = strpos($html, 'data-input');
         $buttonPos = strpos($html, 'data-toggle-visibility');
 
-        $this->assertNotFalse($inputPos);
-        $this->assertNotFalse($buttonPos);
-        $this->assertGreaterThan($inputPos, $buttonPos, 'Toggle button must be nested inside [data-input], not wrapped around it.');
+        self::assertNotFalse($inputPos);
+        self::assertNotFalse($buttonPos);
+        self::assertGreaterThan($inputPos, $buttonPos, 'Toggle button must be nested inside [data-input], not wrapped around it.');
 
         // The button must close before [data-input] does, so it stays scoped
         // to the input row and unaffected by a validation message rendered
         // afterward at the x-form.field level.
         $dataInputCloseTag = strpos($html, '</div>', $inputPos);
-        $this->assertLessThan($dataInputCloseTag, $buttonPos);
+        self::assertLessThan($dataInputCloseTag, $buttonPos);
     }
 
     #[Test]
@@ -72,8 +72,8 @@ final class PasswordComponentTest extends TestCase
             </x-zk-password>
             BLADE);
 
-        $this->assertStringContainsString('fa-regular fa-eye', $html);
-        $this->assertStringNotContainsString('<use href="#icon-visibility">', $html);
+        self::assertStringContainsString('fa-regular fa-eye', $html);
+        self::assertStringNotContainsString('<use href="#icon-visibility">', $html);
     }
 
     #[Test]
@@ -81,9 +81,9 @@ final class PasswordComponentTest extends TestCase
     {
         $html = Blade::render('<x-zk-password name="password" label="Password" />');
 
-        $this->assertStringNotContainsString('😳', $html);
-        $this->assertStringNotContainsString('🫣', $html);
-        $this->assertStringContainsString('<use href="#icon-visibility">', $html);
-        $this->assertStringContainsString('<use href="#icon-visibility-off">', $html);
+        self::assertStringNotContainsString('😳', $html);
+        self::assertStringNotContainsString('🫣', $html);
+        self::assertStringContainsString('<use href="#icon-visibility">', $html);
+        self::assertStringContainsString('<use href="#icon-visibility-off">', $html);
     }
 }

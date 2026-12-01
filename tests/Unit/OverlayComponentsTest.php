@@ -14,7 +14,7 @@ final class OverlayComponentsTest extends TestCase
     public function every_new_component_is_registered_and_published(): void
     {
         foreach (['display.card', 'feedback.alert', 'overlay.modal', 'content.callout'] as $view) {
-            $this->assertTrue(view()->exists('zairakai::' . $view), $view);
+            self::assertTrue(view()->exists('zairakai::' . $view), $view);
         }
     }
 
@@ -27,16 +27,16 @@ final class OverlayComponentsTest extends TestCase
         $callout = $this->render('<x-zk-callout variant="warning" title="Careful"><x-slot:icon>!</x-slot>Mind the gap</x-zk-callout>');
         $default = $this->render('<x-zk-callout>Body</x-zk-callout>');
 
-        $this->assertStringContainsString('<code class="code">echo 1;</code>', $code);
-        $this->assertStringContainsString('<kbd class="kbd">Esc</kbd>', $kbd);
-        $this->assertStringContainsString('kbd kbd-combo', $combo);
-        $this->assertStringContainsString('<kbd class="kbd-key">Ctrl</kbd>', $combo);
-        $this->assertStringContainsString('aria-hidden="true">-</span>', $combo);
-        $this->assertStringContainsString('role="note"', $callout);
-        $this->assertStringContainsString('data-variant="warning"', $callout);
-        $this->assertStringContainsString('Careful', $callout);
-        $this->assertStringContainsString('callout-icon', $callout);
-        $this->assertStringContainsString('Info', $default);
+        self::assertStringContainsString('<code class="code">echo 1;</code>', $code);
+        self::assertStringContainsString('<kbd class="kbd">Esc</kbd>', $kbd);
+        self::assertStringContainsString('kbd kbd-combo', $combo);
+        self::assertStringContainsString('<kbd class="kbd-key">Ctrl</kbd>', $combo);
+        self::assertStringContainsString('aria-hidden="true">-</span>', $combo);
+        self::assertStringContainsString('role="note"', $callout);
+        self::assertStringContainsString('data-variant="warning"', $callout);
+        self::assertStringContainsString('Careful', $callout);
+        self::assertStringContainsString('callout-icon', $callout);
+        self::assertStringContainsString('Info', $default);
     }
 
     #[Test]
@@ -45,12 +45,12 @@ final class OverlayComponentsTest extends TestCase
         $html = $this->render('<x-zk-drawer id="menu" title="Menu" side="left"><x-slot:footer>Foot</x-slot>Links</x-zk-drawer>');
         $bare = $this->render('<x-zk-drawer id="plain">Links</x-zk-drawer>');
 
-        $this->assertStringContainsString('class="drawer"', $html);
-        $this->assertStringContainsString('data-side="left"', $html);
-        $this->assertStringContainsString('aria-labelledby="menu-title"', $html);
-        $this->assertStringContainsString('<footer class="drawer-footer">Foot</footer>', $html);
-        $this->assertStringContainsString('data-side="right"', $bare);
-        $this->assertStringNotContainsString('drawer-title', $bare);
+        self::assertStringContainsString('class="drawer"', $html);
+        self::assertStringContainsString('data-side="left"', $html);
+        self::assertStringContainsString('aria-labelledby="menu-title"', $html);
+        self::assertStringContainsString('<footer class="drawer-footer">Foot</footer>', $html);
+        self::assertStringContainsString('data-side="right"', $bare);
+        self::assertStringNotContainsString('drawer-title', $bare);
     }
 
     #[Test]
@@ -58,13 +58,13 @@ final class OverlayComponentsTest extends TestCase
     {
         $html = $this->render('<x-zk-dropdown id="user" label="Account"><x-slot:trigger>Account</x-slot><x-zk-dropdown-item href="/profile">Profile</x-zk-dropdown-item><x-zk-dropdown-item>Sign out</x-zk-dropdown-item><x-zk-dropdown-item href="/x" :disabled="true">Off</x-zk-dropdown-item></x-zk-dropdown>');
 
-        $this->assertStringContainsString('popovertarget="user"', $html);
-        $this->assertStringContainsString('class="dropdown dropdown-menu"', $html);
-        $this->assertStringContainsString('data-placement="bottom-start"', $html);
-        $this->assertStringContainsString('<a href="/profile" class="dropdown-item">Profile</a>', $html);
-        $this->assertMatchesRegularExpression('/<button type="button"\s+class="dropdown-item">Sign out<\/button>/', $html);
-        $this->assertMatchesRegularExpression('/<button type="button"\s+disabled/', $html);
-        $this->assertStringNotContainsString('href="/x"', $html);
+        self::assertStringContainsString('popovertarget="user"', $html);
+        self::assertStringContainsString('class="dropdown dropdown-menu"', $html);
+        self::assertStringContainsString('data-placement="bottom-start"', $html);
+        self::assertStringContainsString('<a href="/profile" class="dropdown-item">Profile</a>', $html);
+        self::assertMatchesRegularExpression('/<button type="button"\s+class="dropdown-item">Sign out<\/button>/', $html);
+        self::assertMatchesRegularExpression('/<button type="button"\s+disabled/', $html);
+        self::assertStringNotContainsString('href="/x"', $html);
     }
 
     #[Test]
@@ -72,10 +72,10 @@ final class OverlayComponentsTest extends TestCase
     {
         $html = $this->render('<x-zk-modal id="gone" :alert="true" closedby="none">Deleted</x-zk-modal>');
 
-        $this->assertStringContainsString('role="alertdialog"', $html);
-        $this->assertStringContainsString('closedby="none"', $html);
-        $this->assertStringNotContainsString('aria-labelledby', $html);
-        $this->assertStringNotContainsString('modal-footer', $html);
+        self::assertStringContainsString('role="alertdialog"', $html);
+        self::assertStringContainsString('closedby="none"', $html);
+        self::assertStringNotContainsString('aria-labelledby', $html);
+        self::assertStringNotContainsString('modal-footer', $html);
     }
 
     #[Test]
@@ -83,16 +83,16 @@ final class OverlayComponentsTest extends TestCase
     {
         $html = $this->render('<x-zk-modal id="confirm" title="Sure?"><x-slot:footer>Actions</x-slot>Body</x-zk-modal>');
 
-        $this->assertStringStartsWith('<dialog', $html);
-        $this->assertStringContainsString('id="confirm"', $html);
-        $this->assertStringContainsString('aria-labelledby="confirm-title"', $html);
-        $this->assertStringContainsString('aria-describedby="confirm-body"', $html);
-        $this->assertStringContainsString('closedby="any"', $html);
-        $this->assertStringContainsString('<h2 id="confirm-title" class="modal-title">Sure?</h2>', $html);
-        $this->assertStringContainsString('<form method="dialog">', $html);
-        $this->assertStringContainsString('<div id="confirm-body" class="modal-body">Body</div>', $html);
-        $this->assertStringContainsString('<footer class="modal-footer">Actions</footer>', $html);
-        $this->assertStringNotContainsString('alertdialog', $html);
+        self::assertStringStartsWith('<dialog', $html);
+        self::assertStringContainsString('id="confirm"', $html);
+        self::assertStringContainsString('aria-labelledby="confirm-title"', $html);
+        self::assertStringContainsString('aria-describedby="confirm-body"', $html);
+        self::assertStringContainsString('closedby="any"', $html);
+        self::assertStringContainsString('<h2 id="confirm-title" class="modal-title">Sure?</h2>', $html);
+        self::assertStringContainsString('<form method="dialog">', $html);
+        self::assertStringContainsString('<div id="confirm-body" class="modal-body">Body</div>', $html);
+        self::assertStringContainsString('<footer class="modal-footer">Actions</footer>', $html);
+        self::assertStringNotContainsString('alertdialog', $html);
     }
 
     #[Test]
@@ -100,12 +100,12 @@ final class OverlayComponentsTest extends TestCase
     {
         $html = $this->render('<x-zk-popover id="info" label="More" mode="manual"><x-slot:trigger>Info</x-slot>Details</x-zk-popover>');
 
-        $this->assertStringContainsString('popovertarget="info"', $html);
-        $this->assertStringContainsString('popover="manual"', $html);
-        $this->assertStringContainsString('aria-label="More"', $html);
-        $this->assertStringContainsString('data-placement="bottom"', $html);
-        $this->assertStringContainsString('>Info</button>', $html);
-        $this->assertStringContainsString('Details', $html);
+        self::assertStringContainsString('popovertarget="info"', $html);
+        self::assertStringContainsString('popover="manual"', $html);
+        self::assertStringContainsString('aria-label="More"', $html);
+        self::assertStringContainsString('data-placement="bottom"', $html);
+        self::assertStringContainsString('>Info</button>', $html);
+        self::assertStringContainsString('Details', $html);
     }
 
     #[Test]
@@ -113,11 +113,11 @@ final class OverlayComponentsTest extends TestCase
     {
         $html = $this->render('<x-zk-tooltip id="tip" text="Copy" placement="bottom"><button aria-describedby="tip">Copy</button></x-zk-tooltip>');
 
-        $this->assertStringContainsString('<button aria-describedby="tip">Copy</button>', $html);
-        $this->assertStringContainsString('id="tip"', $html);
-        $this->assertStringContainsString('role="tooltip"', $html);
-        $this->assertStringContainsString('data-placement="bottom"', $html);
-        $this->assertStringContainsString('>Copy</span>', $html);
+        self::assertStringContainsString('<button aria-describedby="tip">Copy</button>', $html);
+        self::assertStringContainsString('id="tip"', $html);
+        self::assertStringContainsString('role="tooltip"', $html);
+        self::assertStringContainsString('data-placement="bottom"', $html);
+        self::assertStringContainsString('>Copy</span>', $html);
     }
 
     /**

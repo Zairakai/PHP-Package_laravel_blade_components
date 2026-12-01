@@ -1,4 +1,4 @@
-# BATS Tests — laravel-blade-components
+# BATS Tests - laravel-blade-components
 
 This directory contains BATS (Bash Automated Testing System) tests for validating the package structure and tooling integration.
 
@@ -17,12 +17,12 @@ tests/bats/
 
 ## Test Coverage
 
-### Unit — `package-structure.bats` (39 tests)
+### Unit - `package-structure.bats` (39 tests)
 
 Validates package metadata, directory structure, source files, Blade views (content/form/layout/medias),
 translation files (21 locales), tests directory, and CI/tooling config files.
 
-### Integration — `composer-scripts.bats` (9 tests)
+### Integration - `composer-scripts.bats` (9 tests)
 
 Validates that composer scripts are defined, dev-tools are installed,
 `phpunit.xml` is a copy (not a symlink), the git repository exists,
