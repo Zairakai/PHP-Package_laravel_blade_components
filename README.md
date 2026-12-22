@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://gitlab.com/zairakai/php-packages/laravel-blade-components/-/raw/main/assets/banner.png" alt="Laravel Blade Components: 129 Blade components for Laravel" width="720">
+  <img src="https://gitlab.com/zairakai/php-packages/laravel-blade-components/-/raw/main/assets/banner.png" width="720" alt="Laravel Blade Components: 129 Blade components for Laravel" style="display: block; width: 100%; max-width: 720px; margin: 0 auto;">
 </p>
 
 # Laravel Blade Components
@@ -72,7 +72,17 @@ make test           # phpunit with coverage
 
 ## Statistics
 
-![Statistics of laravel-blade-components][stats-card]
+<details>
+<summary>Show the statistics</summary>
+
+<p style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 8px; max-width: 888px; margin: 0 auto;">
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/laravel-blade-components.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Statistics of laravel-blade-components" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-blade-components/activity.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Activity of laravel-blade-components" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-blade-components/punch-card.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Punch card of laravel-blade-components" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-blade-components/releases.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Releases of laravel-blade-components" />
+</p>
+
+</details>
 
 [pipeline-main-badge]: https://gitlab.com/zairakai/php-packages/laravel-blade-components/badges/main/pipeline.svg?ignore_skipped=true&key_text=Main
 [pipeline-main-link]: https://gitlab.com/zairakai/php-packages/laravel-blade-components/commits/main
@@ -102,4 +112,3 @@ make test           # phpunit with coverage
 [ecosystem]: https://gitlab.com/zairakai
 [docs]: https://laravel-blade-components-c26c8e.gitlab.io
 [docs-badge]: https://img.shields.io/badge/docs-online-blue
-[stats-card]: https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/laravel-blade-components.svg
